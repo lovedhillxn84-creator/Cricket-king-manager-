@@ -1,1 +1,104 @@
-https://www.meta.ai/share/a/a94099df-455e-4b64-bd42-9642f022eab2
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRICKET KING MANAGER</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:Arial,sans-serif}body{background:#050a12;color:#e8eef7;font-size:13px}
+.wrap{max-width:430px;margin:auto;min-height:100vh;background:#07101d;padding-bottom:64px}
+.hero{height:300px;background:radial-gradient(circle at 15% 10%,#fff8 0 3%,transparent 12%),radial-gradient(circle at 85% 10%,#fff8 0 3%,transparent 12%),linear-gradient(#0a1c38,#07101d 75%);text-align:center;padding:54px 16px 20px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;left:-20%;right:-20%;bottom:-95px;height:210px;border-radius:50%;background:repeating-linear-gradient(90deg,#1d5c2e 0 28px,#256f38 28px 56px);border:8px solid #10243f}
+h1{position:relative;font-size:34px;letter-spacing:1px;color:#e9b949;text-shadow:0 2px 8px #000}h1 span{display:block;font-size:15px;letter-spacing:6px;color:#fff;margin-top:6px}
+.tag{position:relative;color:#e9b949;letter-spacing:4px;margin-top:10px;font-weight:bold}
+.row{display:flex;justify-content:space-between;align-items:center;background:#0b1626;border-bottom:1px solid #1c2c44;padding:14px 16px;cursor:pointer}
+.row small{display:block;color:#93a4bb;margin-top:3px}.gold{background:#e9b949;color:#111;font-weight:bold}
+.btn{background:#e9b949;color:#111;border:0;width:100%;padding:14px;font-weight:bold;font-size:14px;cursor:pointer}
+.sec{padding:14px}.card{background:#0b1626;border:1px solid #1c2c44;border-radius:8px;padding:12px;margin-bottom:10px}
+.label{color:#e9b949;font-size:11px;letter-spacing:2px;font-weight:bold;margin:14px 0 8px}
+input,select{width:100%;padding:12px;background:#050a12;color:#fff;border:0;border-bottom:2px solid #e9b949;font-size:16px}
+.chips{display:flex;gap:8px}.chip{flex:1;text-align:center;padding:10px;background:#0b1626;border:1px solid #243650;cursor:pointer}.chip.on{color:#e9b949;border-color:#e9b949}
+.team{display:flex;justify-content:space-between;padding:12px;background:#0b1626;border-left:4px solid #334;margin-bottom:6px;cursor:pointer}.team.on{border-left-color:#e9b949;background:#14243c}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);display:flex;background:#050a12;border-top:1px solid #243650}
+.nav div{flex:1;text-align:center;padding:10px 2px;color:#93a4bb;cursor:pointer}.nav .on{color:#e9b949}
+.hidden{display:none}.bar{height:8px;background:#1c2c44}.bar i{display:block;height:100%;background:#35c759}
+.score{background:#0b1626;padding:12px}.big{font-size:28px;font-weight:bold}
+.win{display:flex;height:18px;margin-top:8px}.win div{text-align:center;font-weight:bold}
+.field{height:360px;margin:10px;border-radius:50%;position:relative;background:repeating-linear-gradient(90deg,#1d5c2e 0 30px,#256f38 30px 60px);border:10px solid #6b5836;overflow:hidden}
+.pitch{position:absolute;left:44%;top:22%;width:12%;height:56%;background:#c9a86a}
+.dot{position:absolute;width:28px;height:28px;border-radius:50%;background:#1450b4;color:#fff;display:grid;place-items:center;font-weight:bold;transform:translate(-50%,-50%)}
+.dot.red{background:#c8102e}.comm{background:#050a12;padding:12px;margin:0 10px 10px;border-left:3px solid #e9b949}
+.actions{display:flex;gap:8px;padding:0 10px}.actions button{flex:1;padding:13px;border:1px solid #243650;background:#0b1626;color:#fff;font-weight:bold}.actions .play{flex:2;background:#e9b949;color:#111}
+.modal{position:fixed;inset:auto 0 0 0;max-width:430px;margin:auto;background:#07101d;border-top:3px solid #e9b949;padding:16px;z-index:5;max-height:82vh;overflow:auto}
+</style></head><body><div class="wrap" id="app"></div>
+<div class="nav" id="nav"></div><div id="modal"></div>
+<script>
+let S={screen:'home',name:'love',team:'Punjab Kings',runs:0,wkts:0,balls:0,bat1:0,bat2:0,strike:1,win:47,day:25,approach:'ATTACK'};
+const $=id=>document.getElementById(id);
+const teams=[['Mumbai Indians',83,84],['Chennai Super Kings',81,81],['Royal Challengers Bengaluru',85,81],['Kolkata Knight Riders',83,81],['Delhi Capitals',81,84],['Punjab Kings',94,94],['Rajasthan Royals',80,79],['Sunrisers Hyderabad',83,78]];
+function nav(){ $('nav').innerHTML=['Hub','Team','League','World','Profile','HQ'].map(x=>`<div class="${S.screen=='hub'&&x=='Hub'?'on':''}" onclick="go('${x=='Hub'?'hub':x.toLowerCase()}')">${x}</div>`).join('') }
+function go(s){S.screen=s;render()}
+function render(){nav();let a=$('app');
+if(S.screen=='home')a.innerHTML=`<div class="hero"><h1>CRICKET KING<span>MANAGER</span></h1><div class="tag">LEAD • PICK • WIN</div></div>
+<div class="row"><div><small>YOUR YEAR AS A COACH</small><b>THE 2026 HIGHLIGHTS</b></div><b>›</b></div>
+<div class="row"><div><small>TODAY'S CHALLENGE • NOT PLAYED YET</small><b>ONLY FOUR BOUNDARIES</b></div><b>›</b></div>
+<div class="row gold" onclick="go('hub')"><div><b>CONTINUE CAREER</b><small style="color:#333">Resume your season</small></div><b>›</b></div>
+<div class="row" onclick="go('play')"><div><b>▶ PLAY</b><small>Career, Quick Match, Weekly Draft and more</small></div><b>›</b></div>
+<div class="row"><div><b>WEEKLY PASS</b><small>Day 2 of 7 • Next: 100 coins</small></div><b>›</b></div>
+<div class="row"><small>SETTINGS &nbsp; ABOUT &nbsp; V1.14.5</small></div>`;
+else if(S.screen=='play')a.innerHTML=`<div class="hero" style="height:210px"><h1 style="font-size:24px;color:#fff">How do you want to play?</h1></div>
+<div class="row gold" onclick="go('career')"><div><b>CAREER</b><small style="color:#333">Take charge of a club, season after season, across 10 leagues.</small></div><b>›</b></div>
+${['QUICK MATCH|Any two teams, one match.','TOURNAMENT|World Cups, the Ashes and more.','WEEKLY DRAFT|The same draft for everyone. PRO','MULTIPLAYER LEAGUE|Auction and league with friends. PRO','DAILY CHALLENGE|Today: Only four boundaries. NEW'].map(x=>{let p=x.split('|');return `<div class="row"><div><b>${p[0]}</b><small>${p[1]}</small></div><b>›</b></div>`}).join('')}`;
+else if(S.screen=='career')a.innerHTML=`<div class="sec"><small onclick="go('play')">← NEW CAREER • STEP 1 OF 2</small><h2 style="margin:14px 0">Who are you?</h2>
+<div class="label">NAME</div><input value="${S.name}" oninput="S.name=this.value">
+<div class="label">TOURNAMENT</div><div class="card"><b>🇮🇳 Premier T20 (India)</b><br><small>10 teams • Auction • Custom roster</small></div>
+<div class="label">SQUADS</div><div class="chips"><div class="chip">Auction</div><div class="chip on">Real squads</div><div class="chip">Own club PRO</div></div>
+<div class="label">DIFFICULTY</div><div class="chips"><div class="chip">Easy</div><div class="chip">Normal</div><div class="chip on" style="color:#ff5555">Hard</div></div>
+<div class="label">CLUB FINANCES</div><div class="card"><b>Club Finances NEW</b> <span style="float:right;color:#e9b949">● ON</span><br><small>Club money, an HQ to build, staff to pay.</small></div></div>
+<button class="btn" onclick="go('pick')">PICK YOUR FRANCHISE ›</button>`;
+else if(S.screen=='pick')a.innerHTML=`<div class="sec"><small onclick="go('career')">← PICK YOUR TEAM</small><p style="margin:12px 0">Custom roster: My Community Roster. Which team do you want to coach?</p>
+${teams.map(t=>`<div class="team ${S.team==t[0]?'on':''}" onclick="S.team='${t[0]}';render()"><div><b>${t[0]}</b><br><small>${t[0]=='Punjab Kings'?'love dhillon • heera jatt • Love dhillxn':'BAT '+t[1]+' • BWL '+t[2]}</small></div><b>${S.team==t[0]?'☑':'☐'}</b></div>`).join('')}</div>
+<button class="btn" onclick="go('board')">CONFIRM TEAM</button>`;
+else if(S.screen=='board')a.innerHTML=`<div class="sec"><div class="label">BOARD MEETING • TITLE CONTENDER</div><h2>${S.team}</h2><p>The board has set your targets for the season.</p>
+${['RESULTS','FANS','FINANCE'].map(x=>`<div class="label">${x} <span style="float:right;color:#35c759">Steady</span></div><div class="bar"><i style="width:55%"></i></div>`).join('')}
+<div class="card" style="margin-top:16px">• Win the trophy<br>• Win at least 8 league matches<br>• Reach the playoffs<br>• Beat Delhi in both league games</div></div>
+<button class="btn" onclick="go('hub')">✓ ACCEPT BRIEF</button>`;
+else if(S.screen=='hub')a.innerHTML=`<div style="background:#c8102e;padding:14px"><b style="font-size:18px">Punjab</b><span style="float:right">✉ 1 &nbsp; ☰</span></div>
+<div class="sec"><small>Mar 2027 • TATA IPL • 58.00 CF</small><div class="chips" style="margin:10px 0">${[22,23,24,25,26,27,28].map(d=>`<div class="chip ${S.day==d?'on':''}">${d}</div>`).join('')}</div>
+${S.day<27?`<div class="card"><div class="label">TRAINING DAY</div><b>Prepare for Delhi</b><br><small>Away match in 2 days</small><div class="label">STAMINA 100%</div><div class="bar"><i style="width:100%"></i></div>
+<div class="label">FOCUS</div><div class="chips">${['Batting','Bowling','Fielding','Fitness','Mental'].map((x,i)=>`<div class="chip ${i==4?'on':''}">${x}</div>`).join('')}</div>
+<div class="label">INTENSITY</div><div class="chips"><div class="chip">LIGHT</div><div class="chip on">STANDARD</div><div class="chip">HARD</div></div></div>
+<button class="btn" onclick="S.day++;render()">SIM TRAINING</button><div class="row" style="margin-top:10px" onclick="S.day++;render()"><b>▶ ADVANCE DAY</b><b>›</b></div>`
+:`<div class="card"><div class="label">MATCH DAY • RAIN</div><div style="display:flex"><div style="flex:1;background:#1450b4;padding:12px"><b>Delhi</b><br><small>0W 0L • 5th</small></div><div style="flex:1;background:#c8102e;padding:12px;text-align:right"><b>Punjab</b><br><small>0W 0L • 6th</small></div></div>
+<p style="text-align:center;color:#e9b949;margin:10px"><b>SEASON OPENER</b><br><small style="color:#fff">Delhi • 19:30 local</small></p>
+<div class="row"><div><b>metta jatt</b> DC<small>In form • Spin</small></div><b>FORM 60</b></div>
+<div class="row"><div><b>L. dhillxn</b> PBKS<small>In form • Top-order</small></div><b>FORM 60</b></div></div>
+<button class="btn" onclick="toss()">▶ PLAY</button>`}</div>`;
+else if(S.screen=='match'){let ov=Math.floor(S.balls/6)+'.'+(S.balls%6);
+let dots=[[50,12,56],[72,20,25],[82,38,20],[88,58,1],[76,78,17],[50,88,64],[24,78,4],[12,58,13],[18,38,17],[30,20,33]];
+a.innerHTML=`<div class="score"><small>← DC v PBKS • Delhi • 13 ov • LIVE</small>
+<div style="display:flex;justify-content:space-between;align-items:center"><div><b style="color:#ff5555">PBKS</b><div class="big">${S.runs}-${S.wkts}</div></div><div style="background:#e9b949;color:#111;padding:8px"><b>${ov}/13</b><br><small>OVERS</small></div><div><b>RR ${S.balls?(S.runs/(S.balls/6)).toFixed(2):'0.00'}</b></div></div>
+<div class="row" style="padding:8px 0"><div><b style="color:#ff7777">L. DHILLXN ${S.strike==1?'*':''}</b><br><b>LOVE DHILLON ${S.strike==2?'*':''}</b></div><div style="text-align:right"><b>${S.bat1}</b><br><b>${S.bat2}</b></div><div><b style="color:#6db3ff">M. STARC</b><br><small>○ ○ ○ ○ ○ ○</small></div></div>
+<div class="win"><div style="background:#c8102e;width:${S.win}%">WIN ${S.win}%</div><div style="background:#1450b4;flex:1">${100-S.win}%</div></div></div>
+<div class="field"><div class="pitch"></div>${dots.map(d=>`<div class="dot" style="left:${d[0]}%;top:${d[1]}%">${d[2]}</div>`).join('')}
+<div class="dot red" style="left:50%;top:38%">10</div><div class="dot red" style="left:50%;top:64%">18</div></div>
+<div class="comm" id="comm">${S.comm||'Openers: L. dhillxn & love dhillon.'}</div>
+<div class="actions"><button class="play" onclick="ball()">▶ PLAY</button><button onclick="tactics()">TACTICS</button><button onclick="conditions()">CARD</button><button>1x 2x 3x</button></div>`}
+else a.innerHTML=`<div class="sec"><h2>${S.screen.toUpperCase()}</h2><div class="card" style="margin-top:14px">Punjab Kings • love dhillon • gurnoor gill<br><br>Ye screen agle upgrade me bharegi.</div><button class="btn" onclick="go('hub')">Hub par wapas</button></div>`;
+}
+function toss(){$('modal').innerHTML=`<div class="modal"><div class="label">TOSS</div><h2 style="background:#c8102e;padding:14px">YOU WON THE TOSS</h2><p style="margin:12px 0">Balanced surface • warm and rain about.</p><div class="chips"><div class="chip" onclick="closeM();go('match')">BOWL FIRST</div><div class="chip on" onclick="closeM();go('match')">BAT FIRST</div></div></div>`}
+function tactics(){$('modal').innerHTML=`<div class="modal"><b style="color:#e9b949">TACTICS</b><span style="float:right" onclick="closeM()">✕</span><p style="margin:10px 0">Tell each batter how to play the next over.</p>
+<div class="card"><b style="color:#ff7777">18 L. DHILLXN</b> ${S.bat1}* <br><small>BAT 100 POW 86 TMP 100 TEC 100 AGG 100</small></div>
+<div class="label">APPROACH</div><div class="chips">${['DEFEND','BUILD','ATTACK','SLOG'].map(x=>`<div class="chip ${S.approach==x?'on':''}" onclick="S.approach='${x}';tactics()">${x}</div>`).join('')}</div>
+<div class="label">PAIR RUNNING</div><div class="chips"><div class="chip">HOLD ONES</div><div class="chip">STANDARD</div><div class="chip on">PUSH HARD</div><div class="chip">SHIELD</div></div>
+<br><button class="btn" onclick="closeM()">✓ APPLY TACTICS</button></div>`}
+function conditions(){$('modal').innerHTML=`<div class="modal"><b style="color:#e9b949">CONDITIONS</b><span style="float:right" onclick="closeM()">✕</span><h3 style="margin:12px 0">Capital Ground</h3><p>Rain has delayed the start: reduced to 13 overs a side.</p>
+${[['Pitch','Balanced surface'],['Par score','150 (usually 135)'],['Temperature','32°C'],['Humidity','Low'],['Wind','20 km/h'],['Rain risk','High']].map(x=>`<div class="row"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}
+<br><button class="btn" onclick="closeM()">✓ GOT IT</button></div>`}
+function closeM(){$('modal').innerHTML=''}
+function ball(){if(S.balls>=78||S.wkts>=10){S.comm='Innings khatam: PBKS '+S.runs+'-'+S.wkts;render();return}
+let pool=S.approach=='SLOG'?[0,1,2,4,6,6,'W']:S.approach=='DEFEND'?[0,0,1,1,1,2,4]:[0,1,1,2,4,4,6,'W'];
+let r=pool[Math.floor(Math.random()*pool.length)];S.balls++;
+let name=S.strike==1?'L. dhillxn':'Love Dhillon';
+if(r=='W'){S.wkts++;S.comm='WICKET! '+name+' out. Starc ne liya.';S.win=Math.max(5,S.win-7)}
+else{S.runs+=r;if(S.strike==1)S.bat1+=r;else S.bat2+=r;S.comm=r==0?'Dot ball from M. Starc.':r==4?name+' ka FOUR!':r==6?name+' ka SIX!':name+' ne '+r+' run liya.';
+S.win=Math.min(95,Math.max(5,S.win+(r>=4?4:r==0?-1:1)));if(r%2==1)S.strike=S.strike==1?2:1}
+if(S.balls%6==0)S.strike=S.strike==1?2:1;render()}
+render();
+</script></body></html>
