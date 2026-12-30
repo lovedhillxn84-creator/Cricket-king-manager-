@@ -1,2 +1,30 @@
-# Cricket-king-manager-
-A 2D Cricket Management Game for Android featuring realistic cricket matches, team management, auctions, player careers and tournaments.
+Cricket King Manager
+
+A 2D Android Cricket Management Game.
+
+Main Features
+
+- 2D cricket match engine
+- Batting, bowling and fielding
+- Full 20-over T20 matches
+- ODI and Test formats
+- Team management and player auctions
+- Player career and progression
+- Custom roster editor
+- Weather and pitch conditions
+- Coaching and training systems
+- Fictional players with editable attributes
+- No advertisements
+
+Platform
+
+Android
+
+Game Engine
+
+Unity 2D
+
+Developer
+
+Cricket King Manager Studio
+
