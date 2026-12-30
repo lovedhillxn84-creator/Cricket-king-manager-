@@ -1,35 +1,101 @@
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cricket King Manager</title>
-<style>
-body{margin:0;font-family:Arial;text-align:center;color:#fff;background:linear-gradient(#87ceeb 0 28%,#1a7a3a 28%)}
-h1{color:#ffd700;text-shadow:2px 2px #000;margin:10px}
-.board{background:#111;border:3px solid #ffd700;border-radius:15px;margin:10px;padding:10px}
-.score{font-size:44px;color:#ffd700;font-weight:bold}
-.pitch{background:#e8d8a0;width:110px;height:260px;margin:10px auto;border-radius:10px;position:relative}
-.man{font-size:64px;position:absolute;left:20px}
-#bat{bottom:5px}#bowl{top:5px}
-#ball{font-size:26px;position:absolute;left:45px;top:80px;transition:.5s}
-#msg{font-size:26px;font-weight:bold;min-height:35px;text-shadow:1px 1px #000}
-button{background:#ffd700;border:0;padding:16px;font-size:21px;font-weight:bold;border-radius:14px;width:94%;margin:6px}
-</style></head><body>
-<h1>🏏 Cricket King Manager 👑</h1>
-<div class="board">🇮🇳 INDIA vs 🇦🇺 AUSTRALIA
-<div class="score" id="s">0/0</div><div id="o">Over 0.0 | 5 Over Match</div></div>
-<div class="pitch"><div class="man" id="bowl">🏃</div><div id="ball">🔴</div><div class="man" id="bat">🏏</div></div>
-<p id="msg">Ball डालो भाई!</p>
-<button onclick="ball()">🔴 BALL डालो</button>
-<button onclick="location.reload()">🔄 नया Match</button>
-<script>
-let r=0,w=0,b=0;
-function ball(){
-if(b>=30||w>=10)return;
-let ballEl=document.getElementById('ball');ballEl.style.top='180px';
-setTimeout(()=>ballEl.style.top='80px',550);
-let x=[0,1,1,2,2,4,4,6,'W'][Math.floor(Math.random()*9)];b++;
-if(x=='W'){w++;msg.innerText='☝️ WICKET! Stumps उड़ गए!';}
-else{r+=x;msg.innerText=x==6?'🔥 SIX! Stadium के बाहर!':x==4?'💥 FOUR! Boundary!':x==0?'😬 Dot Ball!':x+' Run';}
-s.innerText=r+'/'+w;o.innerText='Over '+Math.floor(b/6)+'.'+b%6+' | 5 Over Match';
-if(b>=30||w>=10)msg.innerText='🏆 Match खत्म! Score '+r+'/'+w;
-}
-</script></body></html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cricket King Manager</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 16px; }
+    .card { max-width: 720px; margin: auto; background: #1e293b; padding: 18px; border-radius: 12px; }
+    select, button { padding: 8px 12px; border-radius: 8px; border: 0; margin: 6px 4px 6px 0; font-size: 14px; }
+    button { background: #16a34a; color: #fff; font-weight: 600; cursor: pointer; }
+    .log { background: #0f172a; padding: 12px; border-radius: 8px; max-height: 260px; overflow-y: auto; font-family: monospace; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Cricket King Manager (Prototype)</h2>
+    <div>
+      <label>Approach:
+        <select id="approach">
+          <option value="DEFEND">Defend</option>
+          <option value="BUILD" selected>Build</option>
+          <option value="ATTACK">Attack</option>
+          <option value="SLOG">Slog</option>
+        </select>
+      </label>
+      <label>Running:
+        <select id="running">
+          <option value="HOLD_ONES">Hold Ones</option>
+          <option value="STANDARD" selected>Standard</option>
+          <option value="PUSH_HARD">Push Hard</option>
+          <option value="SHIELD">Shield</option>
+        </select>
+      </label>
+      <label>Rain Overs Lost:
+        <select id="rain">
+          <option value="0">0 (20 ov)</option>
+          <option value="7" selected>7 (13 ov)</option>
+        </select>
+      </label>
+      <button onclick="runMatch()">Simulate Innings</button>
+    </div>
+    <p id="summary">Score: -</p>
+    <div class="log" id="log"></div>
+  </div>
+
+  <script>
+    const APPROACH = {
+      DEFEND: { b: 0.55, w: 0.55, d: 1.35 },
+      BUILD:  { b: 0.90, w: 0.85, d: 1.05 },
+      ATTACK: { b: 1.25, w: 1.25, d: 0.85 },
+      SLOG:   { b: 1.60, w: 1.80, d: 0.75 },
+    };
+    const RUNNING = {
+      HOLD_ONES: { two: 0.05, ro: 0.004 },
+      STANDARD:  { two: 0.18, ro: 0.012 },
+      PUSH_HARD: { two: 0.36, ro: 0.032 },
+      SHIELD:    { two: 0.08, ro: 0.003 },
+    };
+
+    function runMatch() {
+      const app = APPROACH[document.getElementById("approach").value];
+      const run = RUNNING[document.getElementById("running").value];
+      const lost = Number(document.getElementById("rain").value);
+      const overs = Math.max(5, 20 - lost);
+      const quota = Math.max(1, Math.ceil(overs / 5));
+
+      let runs = 0, wkts = 0, balls = 0;
+      const logs = [`Rain adjusted: ${overs} overs (max ${quota}/bowler)`];
+
+      for (let o = 0; o < overs && wkts < 10; o++) {
+        for (let b = 0; b < 6 && wkts < 10; b++) {
+          balls++;
+          const r = Math.random();
+          if (r < 0.055 * app.w) {
+            wkts++;
+            logs.push(`${o}.${b + 1}: WICKET`);
+          } else if (r < 0.055 * app.w + 0.07 * app.b) {
+            runs += 6;
+            logs.push(`${o}.${b + 1}: 6`);
+          } else if (r < 0.055 * app.w + 0.21 * app.b) {
+            runs += 4;
+            logs.push(`${o}.${b + 1}: 4`);
+          } else if (Math.random() < run.ro) {
+            wkts++;
+            logs.push(`${o}.${b + 1}: RUN OUT`);
+          } else {
+            const add = Math.random() < 0.36 * app.d ? 0 : (Math.random() < run.two ? 2 : 1);
+            runs += add;
+            logs.push(`${o}.${b + 1}: ${add}`);
+          }
+        }
+      }
+
+      document.getElementById("summary").textContent = `Score: ${runs}/${wkts} (${balls} balls)`;
+      document.getElementById("log").innerHTML = logs.slice(-40).join("<br>");
+    }
+  </script>
+</body>
+</html>
+
