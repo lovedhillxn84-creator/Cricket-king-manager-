@@ -1,19 +1,35 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cricket King Manager</title>
 <style>
-body{background:#0b3d2e;color:white;font-family:Arial;text-align:center;padding:20px}
-h1{color:#ffd700}
-button{background:#ffd700;border:none;padding:15px 30px;font-size:18px;border-radius:10px;margin:10px;width:90%}
-</style>
-</head>
-<body>
-<h1>🏏 Cricket King Manager</h1>
-<p>85+ Teams Loaded!</p>
-<button onclick="alert('India vs Australia Match Start!')">▶ Play Match</button>
-<button onclick="alert('IPL Auction Coming Soon')">💰 IPL Auction</button>
-<button onclick="alert('Career Mode Coming Soon')">⭐ Career Mode</button>
-</body>
-</html>
+body{margin:0;font-family:Arial;text-align:center;color:#fff;background:linear-gradient(#87ceeb 0 28%,#1a7a3a 28%)}
+h1{color:#ffd700;text-shadow:2px 2px #000;margin:10px}
+.board{background:#111;border:3px solid #ffd700;border-radius:15px;margin:10px;padding:10px}
+.score{font-size:44px;color:#ffd700;font-weight:bold}
+.pitch{background:#e8d8a0;width:110px;height:260px;margin:10px auto;border-radius:10px;position:relative}
+.man{font-size:64px;position:absolute;left:20px}
+#bat{bottom:5px}#bowl{top:5px}
+#ball{font-size:26px;position:absolute;left:45px;top:80px;transition:.5s}
+#msg{font-size:26px;font-weight:bold;min-height:35px;text-shadow:1px 1px #000}
+button{background:#ffd700;border:0;padding:16px;font-size:21px;font-weight:bold;border-radius:14px;width:94%;margin:6px}
+</style></head><body>
+<h1>🏏 Cricket King Manager 👑</h1>
+<div class="board">🇮🇳 INDIA vs 🇦🇺 AUSTRALIA
+<div class="score" id="s">0/0</div><div id="o">Over 0.0 | 5 Over Match</div></div>
+<div class="pitch"><div class="man" id="bowl">🏃</div><div id="ball">🔴</div><div class="man" id="bat">🏏</div></div>
+<p id="msg">Ball डालो भाई!</p>
+<button onclick="ball()">🔴 BALL डालो</button>
+<button onclick="location.reload()">🔄 नया Match</button>
+<script>
+let r=0,w=0,b=0;
+function ball(){
+if(b>=30||w>=10)return;
+let ballEl=document.getElementById('ball');ballEl.style.top='180px';
+setTimeout(()=>ballEl.style.top='80px',550);
+let x=[0,1,1,2,2,4,4,6,'W'][Math.floor(Math.random()*9)];b++;
+if(x=='W'){w++;msg.innerText='☝️ WICKET! Stumps उड़ गए!';}
+else{r+=x;msg.innerText=x==6?'🔥 SIX! Stadium के बाहर!':x==4?'💥 FOUR! Boundary!':x==0?'😬 Dot Ball!':x+' Run';}
+s.innerText=r+'/'+w;o.innerText='Over '+Math.floor(b/6)+'.'+b%6+' | 5 Over Match';
+if(b>=30||w>=10)msg.innerText='🏆 Match खत्म! Score '+r+'/'+w;
+}
+</script></body></html>
