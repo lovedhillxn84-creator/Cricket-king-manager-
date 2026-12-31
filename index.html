@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cricket King Manager - Full Engine</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,sans-serif}
+body{background:#050a12;color:#f8fafc;font-size:13px}
+.wrap{max-width:430px;margin:auto;min-height:100vh;background:#07101d;padding-bottom:20px}
+.hero{background:linear-gradient(#0a1c38,#07101d);text-align:center;padding:22px 12px 12px}
+.hero h1{color:#e9b949;font-size:25px}.hero small{letter-spacing:5px}
+.score{background:#0b1626;padding:12px}.big{font-size:28px;font-weight:800}
+.row{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #1c2c44}
+.win{display:flex;height:18px;font-weight:bold;text-align:center}
+.stands{background:radial-gradient(circle at 8% 0,#fff9 0 2%,transparent 9%),radial-gradient(circle at 92% 0,#fff9 0 2%,transparent 9%),repeating-radial-gradient(circle at 50% 55%,#132a4a 0 6px,#0d1f38 6px 12px);padding:14px 6px;border-radius:18px;margin:8px}
+.field{width:min(88vw,380px);height:min(88vw,380px);margin:auto;border-radius:50%;position:relative;background:repeating-linear-gradient(90deg,#2e7d32 0 34px,#388e3c 34px 68px);border:6px solid #1b3a24;overflow:hidden}
+.field:before{content:"";position:absolute;inset:18%;border:2px solid #ffffff55;border-radius:50%}
+.pitch{position:absolute;left:45.5%;top:28%;width:9%;height:44%;background:#d7bd8a}
+.dot{position:absolute;width:28px;height:28px;border-radius:50%;background:#1450b4;color:#fff;display:grid;place-items:center;font-weight:bold;transform:translate(-50%,-50%);transition:all .5s}
+.red{background:#c8102e}
+.ball{position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #c8102e;left:50%;top:38%;transform:translate(-50%,-50%);z-index:3;transition:all .45s ease}
+.batman{position:absolute;left:50%;top:64%;transform:translate(-50%,-140%);font-size:26px;z-index:3}
+.swing{animation:swing .45s ease}@keyframes swing{50%{transform:translate(-50%,-140%) rotate(-55deg)}}
+.banner{position:absolute;inset:0;display:none;place-items:center;font-size:42px;font-weight:900;color:#e9b949;text-shadow:0 3px 12px #000;z-index:4}
+.pop{display:grid!important;animation:pop .8s ease}@keyframes pop{0%{transform:scale(.5);opacity:0}40%{transform:scale(1.15);opacity:1}}
+.comm{background:#050a12;padding:12px;margin:0 10px 10px;border-left:3px solid #e9b949}
+.actions{display:flex;gap:8px;padding:0 10px}.actions button{flex:1;padding:13px;border:1px solid #243650;background:#0b1626;color:#fff;font-weight:bold;border-radius:6px}
+.actions .play{flex:2;background:#e9b949;color:#111}
+.speed{display:flex;gap:6px;padding:8px 10px}.speed div{padding:8px 12px;background:#0b1626;border-radius:6px}.speed .on{background:#e9b949;color:#111;font-weight:bold}
+.panel{display:none;background:#0b1626;margin:10px;padding:12px;border:1px solid #243650;border-radius:8px}
+label{font-size:12px;color:#94a3b8;font-weight:600}
+select{padding:10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;width:100%;margin:4px 0 10px}
+.green{background:#22c55e;color:#052e16;font-weight:700;padding:12px 18px;border:0;border-radius:8px}
+.log-box{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px;height:220px;overflow-y:auto;font-family:monospace;font-size:13px;margin:10px;line-height:1.5}
+.log-wicket{color:#ef4444;font-weight:bold}.log-four{color:#38bdf8;font-weight:bold}.log-six{color:#22c55e;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero"><h1>CRICKET KING</h1><small>MANAGER</small><div style="color:#e9b949;margin-top:6px">LEAD • PICK • WIN</div>
+<div id="match-status" style="margin-top:8px">Ready for Toss</div></div>
+
+<div class="score">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div><b style="color:#ff5555">PBKS</b><div class="big" id="score">0-0</div></div>
+<div style="text-align:center"><b style="font-size:18px" id="overs">0.0/13</b><br><small>overs</small></div>
+<div style="text-align:right"><small>RR</small><br><b style="font-size:18px" id="rr">0.00</b><br><small id="target">Target: 175</small></div></div>
+<div class="row"><div><b style="color:#ff7777">L. DHILLXN <span id="star1">*</span></b><br><b>LOVE DHILLON <span id="star2"></span></b></div>
+<div style="text-align:right"><b id="bat1">0</b><br><b id="bat2">0</b></div>
+<div><b style="color:#6db3ff">M. STARC</b><br><small id="bowler">0-0 (0.0)</small></div></div>
+<div class="win"><div id="winbar" style="background:#c8102e;width:47%">WIN 47%</div><div id="losebar" style="background:#1450b4;flex:1">53%</div></div>
+</div>
+
+<div class="stands"><div class="field"><div class="pitch"></div><div id="dots"></div>
+<div class="dot red" style="left:50%;top:40%">10</div>
+<div class="dot red" style="left:50%;top:62%">18</div>
+<div class="batman" id="batman">🏏</div><div class="ball" id="ball"></div><div class="banner" id="banner"></div>
+</div></div>
+
+<div class="comm" id="comm">Openers: L. dhillxn &amp; love dhillon.</div>
+<div class="actions"><button class="play" onclick="playBall()">▶ PLAY</button>
+<button onclick="toggle('tactics')">TACTICS</button><button onclick="toggle('card')">CARD</button></div>
+<div class="speed"><div class="on">1x</div><div>2x</div><div>3x</div></div>
+
+<div class="panel" id="tactics">
+<label>Batting Strategy</label>
+<select id="approach"><option value="DEFEND">Defend (Low Risk)</option><option value="BUILD" selected>Build (Balanced)</option><option value="ATTACK">Attack (High Reward)</option><option value="SLOG">Slog (All Out)</option></select>
+<label>Running Between Wickets</label>
+<select id="running"><option value="HOLD_ONES">Hold Ones (Safe)</option><option value="STANDARD" selected>Standard (Balanced)</option><option value="PUSH_HARD">Push Hard (Risk 1s -&gt; 2s)</option><option value="SHIELD">Shield (Protect Tail)</option></select>
+<label>Weather / Rain Delay</label>
+<select id="rain" onchange="resetMatch()"><option value="0">Clear Sky (Full 20 Overs)</option><option value="5">Light Rain (15 Overs)</option><option value="7" selected>Heavy Shower (13 Overs)</option><option value="10">Storm Delay (10 Overs)</option></select>
+<button class="green" onclick="startMatch()">PLAY / SIMULATE</button>
+<button onclick="resetMatch()" style="padding:12px;border-radius:8px;border:0">Reset</button>
+</div>
+<div class="panel" id="card"><b style="color:#e9b949">CONDITIONS</b><p style="margin-top:8px">Capital Ground, Delhi<br>Pitch: Balanced surface<br>Par score: 150</p></div>
+<div class="log-box" id="logBox"><div>Select your tactics and press Play.</div></div>
+</div>
+
+<script>
+  const APPROACH_MODS = {
+    DEFEND: { boundary: 0.55, wicket: 0.55, dot: 1.35, risk_mult: 0.6 },
+    BUILD:  { boundary: 0.90, wicket: 0.85, dot: 1.05, risk_mult: 1.0 },
+    ATTACK: { boundary: 1.25, wicket: 1.25, dot: 0.85, risk_mult: 1.4 },
+    SLOG:   { boundary: 1.60, wicket: 1.80, dot: 0.75, risk_mult: 1.9 },
+  };
+  const RUNNING_MODS = {
+    HOLD_ONES: { two_prob: 0.05, runout_risk: 0.004 },
+    STANDARD:  { two_prob: 0.18, runout_risk: 0.012 },
+    PUSH_HARD: { two_prob: 0.36, runout_risk: 0.032 },
+    SHIELD:    { two_prob: 0.08, runout_risk: 0.003 },
+  };
+  let runs=0,wickets=0,ballsBowled=0,strikerScore=0,nonStrikerScore=0,win=47;
+  const batterSkill=85, bowlerSkill=82;
+  const fielders=[[50,10,56],[74,20,25],[86,42,20],[82,68,1],[64,86,17],[36,86,64],[18,68,4],[14,42,13],[26,20,17],[38,32,33]];
+  document.getElementById('dots').innerHTML=fielders.map(d=>`<div class="dot" style="left:${d[0]}%;top:${d[1]}%">${d[2]}</div>`).join('');
+  function toggle(id){const e=document.getElementById(id);e.style.display=e.style.display=='block'?'none':'block';}
+  function log(message,type=''){const logBox=document.getElementById('logBox');const div=document.createElement('div');div.className=type;div.innerHTML=message;logBox.prepend(div);}
+  function formatOvers(b){return Math.floor(b/6)+'.'+(b%6);}
+  function totalOvers(){return Math.max(5,20-parseInt(document.getElementById('rain').value));}
+  function resetMatch(){runs=0;wickets=0;ballsBowled=0;strikerScore=0;nonStrikerScore=0;win=47;
+    document.getElementById('logBox').innerHTML='';document.getElementById('match-status').textContent='Ready for Toss';
+    document.getElementById('comm').textContent='Openers: L. dhillxn & love dhillon.';draw();}
+  function draw(){
+    document.getElementById('score').textContent=runs+'-'+wickets;
+    document.getElementById('overs').textContent=formatOvers(ballsBowled)+'/'+totalOvers();
+    document.getElementById('rr').textContent=ballsBowled?(runs/(ballsBowled/6)).toFixed(2):'0.00';
+    document.getElementById('bat1').textContent=strikerScore;document.getElementById('bat2').textContent=nonStrikerScore;
+    document.getElementById('bowler').textContent=wickets+'-'+runs+' ('+formatOvers(ballsBowled)+')';
+    document.getElementById('winbar').style.width=win+'%';document.getElementById('winbar').textContent='WIN '+win+'%';
+    document.getElementById('losebar').textContent=(100-win)+'%';
+  }
+  function oneBall(){
+    const app=APPROACH_MODS[document.getElementById('approach').value];
+    const run=RUNNING_MODS[document.getElementById('running').value];
+    ballsBowled++;
+    const currentOverDisplay=formatOvers(ballsBowled-1);
+    const deliveryNumber=(ballsBowled-1)%6+1;
+    const skillDiff=(batterSkill-bowlerSkill)/100;
+    let pWicket=(0.055-skillDiff*0.03)*app.wicket;
+    let pSix=(0.07+skillDiff*0.05)*app.boundary;
+    let pFour=(0.14+skillDiff*0.06)*app.boundary;
+    let pDot=(0.36-skillDiff*0.1)*app.dot;
+    pWicket=Math.min(Math.max(pWicket,0.015),0.25);
+    pSix=Math.min(Math.max(pSix,0.02),0.30);
+    pFour=Math.min(Math.max(pFour,0.05),0.35);
+    pDot=Math.min(Math.max(pDot,0.10),0.70);
+    const roll=Math.random();
+    let outcomeText=`${currentOverDisplay}.${deliveryNumber}: `;
+    let got=0;
+    if(roll<pWicket){wickets++;strikerScore=0;log(`${outcomeText}<span class="log-wicket">OUT! Bowled/Caught.</span>`);
+      document.getElementById('comm').textContent='WICKET! M. Starc ne liya.';win=Math.max(5,win-7);}
+    else if(roll<pWicket+pSix){runs+=6;strikerScore+=6;got=6;log(`${outcomeText}<span class="log-six">SIX RUNS! Monstrous hit.</span>`);
+      document.getElementById('comm').textContent='SIX! Monstrous hit.';win=Math.min(95,win+5);}
+    else if(roll<pWicket+pSix+pFour){runs+=4;strikerScore+=4;got=4;log(`${outcomeText}<span class="log-four">FOUR RUNS! Cracking shot.</span>`);
+      document.getElementById('comm').textContent='FOUR! Cracking shot.';win=Math.min(95,win+4);}
+    else if(roll<pWicket+pSix+pFour+pDot){log(`${outcomeText}Dot ball. Solid defense.`);
+      document.getElementById('comm').textContent='Dot ball from M. Starc.';win=Math.max(5,win-1);}
+    else{
+      if(Math.random()<run.runout_risk*app.risk_mult){wickets++;log(`${outcomeText}<span class="log-wicket">RUN OUT! Mix up in the middle.</span>`);
+        document.getElementById('comm').textContent='RUN OUT!';win=Math.max(5,win-7);}
+      else{const runAdd=Math.random()<run.two_prob?2:1;runs+=runAdd;strikerScore+=runAdd;got=runAdd;
+        log(`${outcomeText}${runAdd} run${runAdd>1?'s':''}.`);
+        document.getElementById('comm').textContent=runAdd+' run liya.';
+        if(runAdd%2!==0){let t=strikerScore;strikerScore=nonStrikerScore;nonStrikerScore=t;}
+        win=Math.min(95,win+1);}
+    }
+    if(deliveryNumber===6){let t=strikerScore;strikerScore=nonStrikerScore;nonStrikerScore=t;}
+    return got;
+  }
+  function playBall(){
+    if(wickets>=10||ballsBowled>=totalOvers()*6){document.getElementById('comm').textContent='Innings khatam: PBKS '+runs+'-'+wickets;return;}
+    document.getElementById('match-status').textContent='IN PROGRESS ('+totalOvers()+' Overs)';
+    const ball=document.getElementById('ball'),batman=document.getElementById('batman'),banner=document.getElementById('banner');
+    banner.className='banner';ball.style.left='50%';ball.style.top='38%';
+    document.querySelectorAll('.dot:not(.red)').forEach(d=>{d.style.marginLeft=(Math.random()*14-7)+'px';d.style.marginTop=(Math.random()*14-7)+'px';});
+    setTimeout(()=>ball.style.top='60%',60);
+    setTimeout(()=>{
+      batman.classList.remove('swing');void batman.offsetWidth;batman.classList.add('swing');
+      const bw=wickets,got=oneBall();draw();
+      if(wickets>bw){banner.textContent='WICKET!';banner.className='banner pop';ball.style.top='68%';}
+      else if(got==6){banner.textContent='SIX! 🔥';banner.className='banner pop';ball.style.left='92%';ball.style.top='8%';}
+      else if(got==4){banner.textContent='FOUR! 🔥';banner.className='banner pop';ball.style.left='8%';ball.style.top='30%';}
+      else if(got>0){ball.style.left=(30+Math.random()*40)+'%';ball.style.top=(35+Math.random()*30)+'%';}
+      setTimeout(()=>banner.className='banner',900);
+      if(wickets>=10||ballsBowled>=totalOvers()*6)endInnings();
+    },540);
+  }
+  function endInnings(){
+    const crr=ballsBowled?(runs/(ballsBowled/6)).toFixed(2):'0.00';
+    document.getElementById('match-status').textContent=wickets>=10?'ALL OUT':'INNINGS COMPLETE';
+    log(`<strong>END OF INNINGS: ${runs}/${wickets} in ${formatOvers(ballsBowled)} overs. (CRR: ${crr})</strong>`);
+  }
+  function startMatch(){
+    resetMatch();
+    const overs=totalOvers(),maxBowlerOvers=Math.ceil(overs/5);
+    document.getElementById('match-status').textContent=`IN PROGRESS (${overs} Overs)`;
+    while(ballsBowled<overs*6&&wickets<10)oneBall();
+    draw();endInnings();
+  }
+  draw();
+</script>
+</body>
+</html>
+
