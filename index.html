@@ -1,104 +1,274 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CRICKET KING MANAGER</title>
 <style>
-*{box-sizing:border-box;margin:0;font-family:Arial,sans-serif}body{background:#050a12;color:#e8eef7;font-size:13px}
-.wrap{max-width:430px;margin:auto;min-height:100vh;background:#07101d;padding-bottom:64px}
-.hero{height:300px;background:radial-gradient(circle at 15% 10%,#fff8 0 3%,transparent 12%),radial-gradient(circle at 85% 10%,#fff8 0 3%,transparent 12%),linear-gradient(#0a1c38,#07101d 75%);text-align:center;padding:54px 16px 20px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;left:-20%;right:-20%;bottom:-95px;height:210px;border-radius:50%;background:repeating-linear-gradient(90deg,#1d5c2e 0 28px,#256f38 28px 56px);border:8px solid #10243f}
-h1{position:relative;font-size:34px;letter-spacing:1px;color:#e9b949;text-shadow:0 2px 8px #000}h1 span{display:block;font-size:15px;letter-spacing:6px;color:#fff;margin-top:6px}
-.tag{position:relative;color:#e9b949;letter-spacing:4px;margin-top:10px;font-weight:bold}
-.row{display:flex;justify-content:space-between;align-items:center;background:#0b1626;border-bottom:1px solid #1c2c44;padding:14px 16px;cursor:pointer}
-.row small{display:block;color:#93a4bb;margin-top:3px}.gold{background:#e9b949;color:#111;font-weight:bold}
-.btn{background:#e9b949;color:#111;border:0;width:100%;padding:14px;font-weight:bold;font-size:14px;cursor:pointer}
-.sec{padding:14px}.card{background:#0b1626;border:1px solid #1c2c44;border-radius:8px;padding:12px;margin-bottom:10px}
-.label{color:#e9b949;font-size:11px;letter-spacing:2px;font-weight:bold;margin:14px 0 8px}
-input,select{width:100%;padding:12px;background:#050a12;color:#fff;border:0;border-bottom:2px solid #e9b949;font-size:16px}
-.chips{display:flex;gap:8px}.chip{flex:1;text-align:center;padding:10px;background:#0b1626;border:1px solid #243650;cursor:pointer}.chip.on{color:#e9b949;border-color:#e9b949}
-.team{display:flex;justify-content:space-between;padding:12px;background:#0b1626;border-left:4px solid #334;margin-bottom:6px;cursor:pointer}.team.on{border-left-color:#e9b949;background:#14243c}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);display:flex;background:#050a12;border-top:1px solid #243650}
-.nav div{flex:1;text-align:center;padding:10px 2px;color:#93a4bb;cursor:pointer}.nav .on{color:#e9b949}
-.hidden{display:none}.bar{height:8px;background:#1c2c44}.bar i{display:block;height:100%;background:#35c759}
-.score{background:#0b1626;padding:12px}.big{font-size:28px;font-weight:bold}
-.win{display:flex;height:18px;margin-top:8px}.win div{text-align:center;font-weight:bold}
-.field{height:360px;margin:10px;border-radius:50%;position:relative;background:repeating-linear-gradient(90deg,#1d5c2e 0 30px,#256f38 30px 60px);border:10px solid #6b5836;overflow:hidden}
-.pitch{position:absolute;left:44%;top:22%;width:12%;height:56%;background:#c9a86a}
-.dot{position:absolute;width:28px;height:28px;border-radius:50%;background:#1450b4;color:#fff;display:grid;place-items:center;font-weight:bold;transform:translate(-50%,-50%)}
-.dot.red{background:#c8102e}.comm{background:#050a12;padding:12px;margin:0 10px 10px;border-left:3px solid #e9b949}
-.actions{display:flex;gap:8px;padding:0 10px}.actions button{flex:1;padding:13px;border:1px solid #243650;background:#0b1626;color:#fff;font-weight:bold}.actions .play{flex:2;background:#e9b949;color:#111}
-.modal{position:fixed;inset:auto 0 0 0;max-width:430px;margin:auto;background:#07101d;border-top:3px solid #e9b949;padding:16px;z-index:5;max-height:82vh;overflow:auto}
-</style></head><body><div class="wrap" id="app"></div>
-<div class="nav" id="nav"></div><div id="modal"></div>
+*{box-sizing:border-box;margin:0;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#02060f;color:#fff}
+.wrap{max-width:430px;margin:auto;min-height:100vh;background:linear-gradient(#071426,#030a18);padding:8px 8px 16px}
+.panel{background:#081426;border:1px solid #8a6d2f55;border-radius:14px;padding:10px;margin-bottom:8px}
+.head{display:flex;align-items:center;gap:10px}
+.logo{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:1000;font-size:14px;border:2px solid #d9b45b;text-align:center}
+.dc{background:radial-gradient(circle at 35% 30%,#3b82f6,#172554)}
+.pbks{background:radial-gradient(circle at 35% 30%,#ef4444,#7f1d1d)}
+.score{font-size:34px;font-weight:1000;line-height:1}.team{font-size:22px;font-weight:1000;letter-spacing:1px}
+.ov{margin-left:auto;text-align:right;font-size:12px;color:#cbd5e1}.ov b{color:#fff;font-size:15px}
+.batrow{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #ffffff18;font-size:15px}
+.batrow b{letter-spacing:.4px}.muted{color:#94a3b8;font-size:12px}
+.win{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:13px;font-weight:800}
+.bar{flex:1;height:16px;border-radius:4px;overflow:hidden;display:flex;background:#2563eb}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#991b1b,#ef4444);transition:width .5s}
+.fieldwrap{position:relative;border:1px solid #8a6d2f88;border-radius:16px;overflow:hidden;margin-bottom:8px;background:#06130b}
+canvas{width:100%;display:block}
+.live{position:absolute;right:10px;bottom:10px;background:#000a;border:1px solid #ffffff55;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800}
+.live span{color:#ef4444}
+.fview{position:absolute;left:10px;bottom:10px;background:#000a;border:1px solid #ffffff44;padding:5px 9px;border-radius:7px;font-size:11px;font-weight:700}
+#banner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:1000;color:#f5c542;text-shadow:0 4px 0 #7c2d12,0 10px 26px #000;opacity:0;pointer-events:none}
+#banner.pop{animation:pop 1.1s ease}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.15)}55%{transform:scale(1)}100%{opacity:0}}
+.comm{display:flex;gap:10px;align-items:center;background:#0a1830;border:1px solid #8a6d2f66;border-radius:12px;padding:11px;margin-bottom:8px;min-height:58px}
+.comm .mic{font-size:22px}.comm small{color:#d9b45b;display:block}
+.controls{display:flex;gap:8px;margin-bottom:8px}
+.play{flex:1.7;background:linear-gradient(#ffe29a,#e9b949 55%,#b8860b);color:#1a1200;border:0;border-radius:13px;padding:13px;font-size:25px;font-weight:1000;box-shadow:0 5px 18px #e9b94944;cursor:pointer}
+.play small{display:block;font-size:11px;letter-spacing:2px}
+.side{flex:1;background:#0a1830;color:#fff;border:1px solid #8a6d2f66;border-radius:13px;font-weight:900;cursor:pointer;font-size:14px}
+.side span{display:block;font-size:24px;margin-bottom:3px}
+.bottom{display:flex;gap:6px;align-items:center;background:#081426;border:1px solid #ffffff1c;border-radius:12px;padding:7px}
+.speed{background:transparent;color:#cbd5e1;border:0;padding:9px 11px;border-radius:8px;font-weight:900;cursor:pointer}
+.speed.sel{background:#e9b949;color:#111}
+.auto{flex:1;text-align:center;font-size:11px;font-weight:800;color:#cbd5e1}
+.switch{width:44px;height:24px;border-radius:99px;background:#334155;border:0;position:relative;cursor:pointer;vertical-align:middle;margin-left:5px}
+.switch:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.switch.on{background:#e9b949}.switch.on:after{left:23px}
+.mini{background:#0a1830;color:#fff;border:1px solid #ffffff2a;border-radius:9px;padding:8px 9px;font-size:10px;font-weight:900;cursor:pointer}
+.sheet{display:none;background:#081426;border:1px solid #8a6d2f66;border-radius:14px;padding:12px;margin-bottom:8px}
+.sheet.open{display:block}
+.sheet h3{color:#e9b949;margin-bottom:9px}
+.row{display:flex;gap:8px}.row button{flex:1;padding:12px;border-radius:10px;border:1px solid #2b4a73;background:#0d2142;color:#fff;font-weight:900;cursor:pointer}
+.row button.sel{background:#e9b949;color:#111}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 3px;border-bottom:1px solid #ffffff18;text-align:left}
+.balls{display:flex;gap:5px}.b{width:24px;height:24px;border-radius:50%;background:#1e3a5f;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900}
+.b.four{background:#0284c7}.b.six{background:#16a34a}.b.w{background:#dc2626}
+</style></head><body><div class="wrap">
+
+<div class="panel head">
+ <div><div class="logo dc">DC</div><div style="text-align:center;font-size:11px;margin-top:2px">DC</div></div>
+ <div><div class="logo pbks">PBKS</div><div style="text-align:center;font-size:11px;margin-top:2px">PBKS</div></div>
+ <div><div class="team" id="batTeam">PBKS</div><div><span class="score" id="score">0-0</span> <span class="muted" id="ovTxt">(0.0 Ov)</span></div></div>
+ <div class="ov">🏏 <b id="ov2">0.0/13</b><br><span class="muted">OVERS</span><br><br>RR <b id="rr">0.00</b><br>CRR <b id="crr">0.00</b></div>
+</div>
+
+<div class="panel">
+ <div class="batrow"><span>🏏 <b id="bat1">L. DHILLXN *</b></span><b id="bat1s">0 <span class="muted">(0)</span></b>
+ <span style="border-left:1px solid #ffffff2a;padding-left:12px"><b id="bat2">LOVE DHILLON</b></span><b id="bat2s">0 <span class="muted">(0)</span></b></div>
+ <div class="batrow"><span>🎾 <b id="bowler">M. STARC</b></span><span id="bowlFig">0-0 (0.0)</span><div class="balls" id="thisOver"></div></div>
+ <div class="win"><span>WIN <span style="color:#ef4444" id="winL">47%</span></span>
+ <div class="bar"><i id="winBar" style="width:47%"></i></div>
+ <span><span style="color:#60a5fa" id="winR">53%</span> <span class="muted">DC</span></span></div>
+</div>
+
+<div class="fieldwrap">
+ <canvas id="cv" width="414" height="430"></canvas>
+ <div id="banner"></div>
+ <div class="fview" id="fview" onclick="cycleStadium()">▦ AMRITSAR ARENA ↻</div>
+ <div class="live">◉ LIVE <span>●</span></div>
+</div>
+
+<div class="sheet" id="tactics"><h3>♟️ TACTICS — Manager Decision</h3>
+ <div class="row" id="strat">
+  <button data-s="safe">🛡️ SAFE</button><button data-s="bal" class="sel">⚖️ BALANCED</button><button data-s="attack">🔥 ATTACK</button>
+ </div><p class="muted" style="margin:8px 0">Attack = zyada FOUR/SIX, par WICKET ka risk bhi zyada.</p>
+ <h3>🧭 FIELD PRESET</h3>
+ <div class="row" id="fieldPreset">
+  <button data-f="balanced" class="sel">BALANCED</button><button data-f="attack">ATTACKING</button><button data-f="death">DEATH</button>
+ </div>
+ <div style="height:8px"></div>
+ <div class="row"><button onclick="simOver()">⏩ SIM OVER</button><button onclick="cycleStadium()">🏟️ STADIUM BADLO</button></div>
+ </div>
+
+<div class="sheet" id="cardSheet"><h3>🃏 SCORECARD</h3><div id="card"></div></div>
+
+<div class="comm"><div class="mic">🎙️</div><div><small>Commentary</small><span id="comm">Starc to Love Dhillon, Match starts! PBKS need a solid start.</span></div></div>
+
+<div class="controls">
+ <button class="play" id="playBtn" onclick="nextBall()">▶ PLAY<small>BALL BY BALL</small></button>
+ <button class="side" onclick="toggle('tactics')"><span>♟️</span>TACTICS</button>
+ <button class="side" onclick="toggle('cardSheet')"><span>🃏</span>CARD</button>
+</div>
+
+<div class="bottom">
+ <button class="speed sel" data-v="1">1x</button><button class="speed" data-v="2">2x</button><button class="speed" data-v="3">3x</button>
+ <div class="auto">AUTO PLAY <span id="autoTxt">OFF</span><button class="switch" id="autoSw" onclick="toggleAuto()"></button></div>
+ <button class="mini" onclick="toggle('cardSheet')">☰<br>SCORECARD</button>
+ <button class="mini" onclick="alert('PBKS vs DC\\n13 Over Match\\nTACTICS se strategy badlo, PLAY se ball khelo!')">🏆<br>INFO</button>
+</div>
+</div>
 <script>
-let S={screen:'home',name:'love',team:'Punjab Kings',runs:0,wkts:0,balls:0,bat1:0,bat2:0,strike:1,win:47,day:25,approach:'ATTACK'};
+const OVERS=13;
+const PBKS=["L. DHILLXN","LOVE DHILLON","P. SINGHS","S. IYER","M. STOINIS","G. MAXWELL","J. INGLIS","S. SINGH","H. BRAR","A. SINGH","Y. CHAHAL"];
+const DC=["K. RAHUL","F. DU PLESSIS","A. PORCEL","T. STUBBS","A. PATEL","V. NIGAM","A. SHARMA","K. YADAV","M. STARC","M. KUMAR","D. CHAMEERA"];
+let strategy="bal",speed=1,auto=false,busy=false,autoTimer=null;
+let S={inn:1,scores:[0,0],wkts:[0,0],balls:[0,0],target:0,striker:0,non:1,next:2,overBalls:[],bowlerOvers:0,bowlerRuns:0,bowlerWkts:0,bowlerIdx:8};
 const $=id=>document.getElementById(id);
-const teams=[['Mumbai Indians',83,84],['Chennai Super Kings',81,81],['Royal Challengers Bengaluru',85,81],['Kolkata Knight Riders',83,81],['Delhi Capitals',81,84],['Punjab Kings',94,94],['Rajasthan Royals',80,79],['Sunrisers Hyderabad',83,78]];
-function nav(){ $('nav').innerHTML=['Hub','Team','League','World','Profile','HQ'].map(x=>`<div class="${S.screen=='hub'&&x=='Hub'?'on':''}" onclick="go('${x=='Hub'?'hub':x.toLowerCase()}')">${x}</div>`).join('') }
-function go(s){S.screen=s;render()}
-function render(){nav();let a=$('app');
-if(S.screen=='home')a.innerHTML=`<div class="hero"><h1>CRICKET KING<span>MANAGER</span></h1><div class="tag">LEAD • PICK • WIN</div></div>
-<div class="row"><div><small>YOUR YEAR AS A COACH</small><b>THE 2026 HIGHLIGHTS</b></div><b>›</b></div>
-<div class="row"><div><small>TODAY'S CHALLENGE • NOT PLAYED YET</small><b>ONLY FOUR BOUNDARIES</b></div><b>›</b></div>
-<div class="row gold" onclick="go('hub')"><div><b>CONTINUE CAREER</b><small style="color:#333">Resume your season</small></div><b>›</b></div>
-<div class="row" onclick="go('play')"><div><b>▶ PLAY</b><small>Career, Quick Match, Weekly Draft and more</small></div><b>›</b></div>
-<div class="row"><div><b>WEEKLY PASS</b><small>Day 2 of 7 • Next: 100 coins</small></div><b>›</b></div>
-<div class="row"><small>SETTINGS &nbsp; ABOUT &nbsp; V1.14.5</small></div>`;
-else if(S.screen=='play')a.innerHTML=`<div class="hero" style="height:210px"><h1 style="font-size:24px;color:#fff">How do you want to play?</h1></div>
-<div class="row gold" onclick="go('career')"><div><b>CAREER</b><small style="color:#333">Take charge of a club, season after season, across 10 leagues.</small></div><b>›</b></div>
-${['QUICK MATCH|Any two teams, one match.','TOURNAMENT|World Cups, the Ashes and more.','WEEKLY DRAFT|The same draft for everyone. PRO','MULTIPLAYER LEAGUE|Auction and league with friends. PRO','DAILY CHALLENGE|Today: Only four boundaries. NEW'].map(x=>{let p=x.split('|');return `<div class="row"><div><b>${p[0]}</b><small>${p[1]}</small></div><b>›</b></div>`}).join('')}`;
-else if(S.screen=='career')a.innerHTML=`<div class="sec"><small onclick="go('play')">← NEW CAREER • STEP 1 OF 2</small><h2 style="margin:14px 0">Who are you?</h2>
-<div class="label">NAME</div><input value="${S.name}" oninput="S.name=this.value">
-<div class="label">TOURNAMENT</div><div class="card"><b>🇮🇳 Premier T20 (India)</b><br><small>10 teams • Auction • Custom roster</small></div>
-<div class="label">SQUADS</div><div class="chips"><div class="chip">Auction</div><div class="chip on">Real squads</div><div class="chip">Own club PRO</div></div>
-<div class="label">DIFFICULTY</div><div class="chips"><div class="chip">Easy</div><div class="chip">Normal</div><div class="chip on" style="color:#ff5555">Hard</div></div>
-<div class="label">CLUB FINANCES</div><div class="card"><b>Club Finances NEW</b> <span style="float:right;color:#e9b949">● ON</span><br><small>Club money, an HQ to build, staff to pay.</small></div></div>
-<button class="btn" onclick="go('pick')">PICK YOUR FRANCHISE ›</button>`;
-else if(S.screen=='pick')a.innerHTML=`<div class="sec"><small onclick="go('career')">← PICK YOUR TEAM</small><p style="margin:12px 0">Custom roster: My Community Roster. Which team do you want to coach?</p>
-${teams.map(t=>`<div class="team ${S.team==t[0]?'on':''}" onclick="S.team='${t[0]}';render()"><div><b>${t[0]}</b><br><small>${t[0]=='Punjab Kings'?'love dhillon • heera jatt • Love dhillxn':'BAT '+t[1]+' • BWL '+t[2]}</small></div><b>${S.team==t[0]?'☑':'☐'}</b></div>`).join('')}</div>
-<button class="btn" onclick="go('board')">CONFIRM TEAM</button>`;
-else if(S.screen=='board')a.innerHTML=`<div class="sec"><div class="label">BOARD MEETING • TITLE CONTENDER</div><h2>${S.team}</h2><p>The board has set your targets for the season.</p>
-${['RESULTS','FANS','FINANCE'].map(x=>`<div class="label">${x} <span style="float:right;color:#35c759">Steady</span></div><div class="bar"><i style="width:55%"></i></div>`).join('')}
-<div class="card" style="margin-top:16px">• Win the trophy<br>• Win at least 8 league matches<br>• Reach the playoffs<br>• Beat Delhi in both league games</div></div>
-<button class="btn" onclick="go('hub')">✓ ACCEPT BRIEF</button>`;
-else if(S.screen=='hub')a.innerHTML=`<div style="background:#c8102e;padding:14px"><b style="font-size:18px">Punjab</b><span style="float:right">✉ 1 &nbsp; ☰</span></div>
-<div class="sec"><small>Mar 2027 • TATA IPL • 58.00 CF</small><div class="chips" style="margin:10px 0">${[22,23,24,25,26,27,28].map(d=>`<div class="chip ${S.day==d?'on':''}">${d}</div>`).join('')}</div>
-${S.day<27?`<div class="card"><div class="label">TRAINING DAY</div><b>Prepare for Delhi</b><br><small>Away match in 2 days</small><div class="label">STAMINA 100%</div><div class="bar"><i style="width:100%"></i></div>
-<div class="label">FOCUS</div><div class="chips">${['Batting','Bowling','Fielding','Fitness','Mental'].map((x,i)=>`<div class="chip ${i==4?'on':''}">${x}</div>`).join('')}</div>
-<div class="label">INTENSITY</div><div class="chips"><div class="chip">LIGHT</div><div class="chip on">STANDARD</div><div class="chip">HARD</div></div></div>
-<button class="btn" onclick="S.day++;render()">SIM TRAINING</button><div class="row" style="margin-top:10px" onclick="S.day++;render()"><b>▶ ADVANCE DAY</b><b>›</b></div>`
-:`<div class="card"><div class="label">MATCH DAY • RAIN</div><div style="display:flex"><div style="flex:1;background:#1450b4;padding:12px"><b>Delhi</b><br><small>0W 0L • 5th</small></div><div style="flex:1;background:#c8102e;padding:12px;text-align:right"><b>Punjab</b><br><small>0W 0L • 6th</small></div></div>
-<p style="text-align:center;color:#e9b949;margin:10px"><b>SEASON OPENER</b><br><small style="color:#fff">Delhi • 19:30 local</small></p>
-<div class="row"><div><b>metta jatt</b> DC<small>In form • Spin</small></div><b>FORM 60</b></div>
-<div class="row"><div><b>L. dhillxn</b> PBKS<small>In form • Top-order</small></div><b>FORM 60</b></div></div>
-<button class="btn" onclick="toss()">▶ PLAY</button>`}</div>`;
-else if(S.screen=='match'){let ov=Math.floor(S.balls/6)+'.'+(S.balls%6);
-let dots=[[50,12,56],[72,20,25],[82,38,20],[88,58,1],[76,78,17],[50,88,64],[24,78,4],[12,58,13],[18,38,17],[30,20,33]];
-a.innerHTML=`<div class="score"><small>← DC v PBKS • Delhi • 13 ov • LIVE</small>
-<div style="display:flex;justify-content:space-between;align-items:center"><div><b style="color:#ff5555">PBKS</b><div class="big">${S.runs}-${S.wkts}</div></div><div style="background:#e9b949;color:#111;padding:8px"><b>${ov}/13</b><br><small>OVERS</small></div><div><b>RR ${S.balls?(S.runs/(S.balls/6)).toFixed(2):'0.00'}</b></div></div>
-<div class="row" style="padding:8px 0"><div><b style="color:#ff7777">L. DHILLXN ${S.strike==1?'*':''}</b><br><b>LOVE DHILLON ${S.strike==2?'*':''}</b></div><div style="text-align:right"><b>${S.bat1}</b><br><b>${S.bat2}</b></div><div><b style="color:#6db3ff">M. STARC</b><br><small>○ ○ ○ ○ ○ ○</small></div></div>
-<div class="win"><div style="background:#c8102e;width:${S.win}%">WIN ${S.win}%</div><div style="background:#1450b4;flex:1">${100-S.win}%</div></div></div>
-<div class="field"><div class="pitch"></div>${dots.map(d=>`<div class="dot" style="left:${d[0]}%;top:${d[1]}%">${d[2]}</div>`).join('')}
-<div class="dot red" style="left:50%;top:38%">10</div><div class="dot red" style="left:50%;top:64%">18</div></div>
-<div class="comm" id="comm">${S.comm||'Openers: L. dhillxn & love dhillon.'}</div>
-<div class="actions"><button class="play" onclick="ball()">▶ PLAY</button><button onclick="tactics()">TACTICS</button><button onclick="conditions()">CARD</button><button>1x 2x 3x</button></div>`}
-else a.innerHTML=`<div class="sec"><h2>${S.screen.toUpperCase()}</h2><div class="card" style="margin-top:14px">Punjab Kings • love dhillon • gurnoor gill<br><br>Ye screen agle upgrade me bharegi.</div><button class="btn" onclick="go('hub')">Hub par wapas</button></div>`;
+function battingNames(){return S.inn==1?PBKS:DC}
+function bowlingNames(){return S.inn==1?DC:PBKS}
+let batStats=PBKS.map(()=>({r:0,b:0,out:false}));
+function toggle(id){$(id).classList.toggle("open")}
+document.querySelectorAll("#strat button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#strat button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");strategy=b.dataset.s});
+document.querySelectorAll(".speed").forEach(b=>b.onclick=()=>{document.querySelectorAll(".speed").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");speed=+b.dataset.v});
+function toggleAuto(){auto=!auto;$("autoSw").classList.toggle("on",auto);$("autoTxt").textContent=auto?"ON":"OFF";
+ clearInterval(autoTimer);if(auto)autoTimer=setInterval(()=>{if(!busy)nextBall()},900/speed)}
+// FIELD POSITIONS jaise screenshot me
+let FIELD=[[207,92,1],[128,132,2],[72,205,3],[128,238,4],[218,152,5],[300,140,6],[338,212,7],[92,322,8],[300,320,9],[372,262,11]];
+const PRESETS={
+balanced:[[207,92,1],[128,132,2],[72,205,3],[128,238,4],[218,152,5],[300,140,6],[338,212,7],[92,322,8],[300,320,9],[372,262,11]],
+attack:[[207,120,1],[150,140,2],[264,140,3],[110,200,4],[304,200,5],[150,250,6],[264,250,7],[207,300,8],[90,160,9],[324,160,11]],
+death:[[207,55,1],[85,100,2],[329,100,3],[48,215,4],[366,215,5],[85,345,6],[329,345,7],[207,385,8],[150,160,9],[264,160,11]]};
+const STADIUMS=[["AMRITSAR ARENA","#2e7d32","#388e3c"],["MUMBAI DOME","#14532d","#1b7a43"],["DUBAI STADIUM","#3f6212","#5a8a16"],["LONDON GROUND","#2f6f3e","#47995a"],["SYDNEY BOWL","#0f5132","#178a52"]];
+let stadiumIdx=0;
+function cycleStadium(){stadiumIdx=(stadiumIdx+1)%STADIUMS.length;
+ document.getElementById("fview").textContent="▦ "+STADIUMS[stadiumIdx][0]+" ↻";draw(0,null,null);
+ document.getElementById("comm").textContent="🏟️ Stadium badal gaya: "+STADIUMS[stadiumIdx][0];}
+document.querySelectorAll("#fieldPreset button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#fieldPreset button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
+ FIELD=PRESETS[b.dataset.f];draw(0,null,null);
+ document.getElementById("comm").textContent="🧭 Field preset: "+b.textContent;});
+function simOver(){const startInn=S.inn,startBalls=S.balls[S.inn-1];
+ const iv=setInterval(()=>{if(busy)return;
+  if(S.inn!=startInn||S.balls[S.inn-1]>=startBalls+6||S.balls[S.inn-1]>=OVERS*6){clearInterval(iv);return;}
+  nextBall();},350);}
+const cv=$("cv"),ctx=cv.getContext("2d");
+function draw(t,res,shot){
+ const W=414,H=430;ctx.clearRect(0,0,W,H);
+ // stands ring
+ ctx.fillStyle="#0a1428";ctx.fillRect(0,0,W,H);
+ for(let i=0;i<900;i++){const a=i*2.399,r=178+((i*37)%34);
+  const x=207+Math.cos(a)*r*1.08,y=215+Math.sin(a)*r;
+  if(x<4||x>W-4||y<4||y>H-4)continue;
+  ctx.fillStyle=["#dbeafe","#f5c542","#93c5fd","#f9a8d4","#fff"][i%5];
+  ctx.globalAlpha=.75;ctx.beginPath();ctx.arc(x,y,1.7,0,7);ctx.fill();ctx.globalAlpha=1;}
+ // floodlights
+ [[42,42],[372,42],[42,388],[372,388]].forEach(p=>{
+  let g=ctx.createRadialGradient(p[0],p[1],2,p[0],p[1],70);
+  g.addColorStop(0,"rgba(255,255,255,.95)");g.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(p[0],p[1],70,0,7);ctx.fill();
+  ctx.fillStyle="#fff";for(let r=0;r<3;r++)for(let c=0;c<4;c++)ctx.fillRect(p[0]-16+c*9,p[1]-10+r*8,6,5);});
+ // ground oval
+ ctx.save();ctx.beginPath();ctx.ellipse(207,215,178,192,0,0,7);ctx.clip();
+ for(let i=0;i<12;i++){ctx.fillStyle=i%2?STADIUMS[stadiumIdx][1]:STADIUMS[stadiumIdx][2];ctx.fillRect(i*36,0,36,H);}
+ let g=ctx.createRadialGradient(207,215,40,207,215,210);
+ g.addColorStop(0,"rgba(255,255,255,.14)");g.addColorStop(1,"rgba(0,0,0,.35)");
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // inner circle
+ ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=2;ctx.setLineDash([7,6]);
+ ctx.beginPath();ctx.ellipse(207,215,112,122,0,0,7);ctx.stroke();ctx.setLineDash([]);
+ // pitch
+ ctx.fillStyle="#d9bd8a";ctx.fillRect(183,128,48,190);
+ ctx.fillStyle="#c9a86a";for(let i=0;i<8;i++)ctx.fillRect(183,128+i*24,48,2);
+ ctx.strokeStyle="#fff";ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(176,150);ctx.lineTo(238,150);ctx.moveTo(176,296);ctx.lineTo(238,296);ctx.stroke();
+ ctx.restore();
+ // boundary rope + ad ring
+ ctx.strokeStyle="#f5c542";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(207,215,178,192,0,0,7);ctx.stroke();
+ ctx.strokeStyle="#1d4ed8";ctx.lineWidth=9;ctx.beginPath();ctx.ellipse(207,215,187,201,0,0,7);ctx.stroke();
+ // fielders (blue numbered)
+ FIELD.forEach((f,i)=>{
+  let x=f[0],y=f[1];
+  if(shot&&t>1.1){const k=Math.min(1,(t-1.1)/.8);
+   const d=Math.hypot(shot[0]-x,shot[1]-y);
+   if(d<150){x+=(shot[0]-x)*k*.45;y+=(shot[1]-y)*k*.45;}}
+  ctx.fillStyle="rgba(0,0,0,.4)";ctx.beginPath();ctx.ellipse(x,y+13,13,4,0,0,7);ctx.fill();
+  ctx.fillStyle="#1e40af";ctx.strokeStyle="#dbeafe";ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(x,y,15,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle="#fff";ctx.font="bold 13px Arial";ctx.textAlign="center";ctx.fillText(f[2],x,y+5);});
+ // bowler (red 10) top crease se run
+ let bx=207,by=118;
+ if(t>0&&t<.65){by=92+(t/.65)*48;}
+ else if(t>=.65)by=140;
+ disc(bx,by,10,"#b91c1c");
+ // non-striker red near bowler end... screenshot jaisa 10 pitch par
+ // batsman (red 18) bottom crease
+ const swing=(t>.95&&t<1.25)?Math.sin((t-.95)/.3*Math.PI)*.9:0;
+ disc(207,302,18,"#dc2626");
+ ctx.strokeStyle="#f5deb3";ctx.lineWidth=5;ctx.lineCap="round";
+ ctx.beginPath();ctx.moveTo(218,306);ctx.lineTo(218+Math.cos(-.6-swing)*30,306+Math.sin(-.6-swing)*30);ctx.stroke();
+ // ball
+ let ball=null;
+ if(t>=.65&&t<1.08){const k=(t-.65)/.43;ball=[207,148+k*148];}
+ else if(t>=1.08&&shot){const k=Math.min(1,(t-1.08)/.85);
+  ball=[207+(shot[0]-207)*k,296+(shot[1]-296)*k-Math.sin(k*Math.PI)*(res==6?42:8)];}
+ if(ball){ctx.fillStyle="rgba(0,0,0,.4)";ctx.beginPath();ctx.ellipse(ball[0],ball[1]+9,7,3,0,0,7);ctx.fill();
+  ctx.fillStyle="#fff";ctx.strokeStyle="#dc2626";ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(ball[0],ball[1],6,0,7);ctx.fill();ctx.stroke();}
 }
-function toss(){$('modal').innerHTML=`<div class="modal"><div class="label">TOSS</div><h2 style="background:#c8102e;padding:14px">YOU WON THE TOSS</h2><p style="margin:12px 0">Balanced surface • warm and rain about.</p><div class="chips"><div class="chip" onclick="closeM();go('match')">BOWL FIRST</div><div class="chip on" onclick="closeM();go('match')">BAT FIRST</div></div></div>`}
-function tactics(){$('modal').innerHTML=`<div class="modal"><b style="color:#e9b949">TACTICS</b><span style="float:right" onclick="closeM()">✕</span><p style="margin:10px 0">Tell each batter how to play the next over.</p>
-<div class="card"><b style="color:#ff7777">18 L. DHILLXN</b> ${S.bat1}* <br><small>BAT 100 POW 86 TMP 100 TEC 100 AGG 100</small></div>
-<div class="label">APPROACH</div><div class="chips">${['DEFEND','BUILD','ATTACK','SLOG'].map(x=>`<div class="chip ${S.approach==x?'on':''}" onclick="S.approach='${x}';tactics()">${x}</div>`).join('')}</div>
-<div class="label">PAIR RUNNING</div><div class="chips"><div class="chip">HOLD ONES</div><div class="chip">STANDARD</div><div class="chip on">PUSH HARD</div><div class="chip">SHIELD</div></div>
-<br><button class="btn" onclick="closeM()">✓ APPLY TACTICS</button></div>`}
-function conditions(){$('modal').innerHTML=`<div class="modal"><b style="color:#e9b949">CONDITIONS</b><span style="float:right" onclick="closeM()">✕</span><h3 style="margin:12px 0">Capital Ground</h3><p>Rain has delayed the start: reduced to 13 overs a side.</p>
-${[['Pitch','Balanced surface'],['Par score','150 (usually 135)'],['Temperature','32°C'],['Humidity','Low'],['Wind','20 km/h'],['Rain risk','High']].map(x=>`<div class="row"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}
-<br><button class="btn" onclick="closeM()">✓ GOT IT</button></div>`}
-function closeM(){$('modal').innerHTML=''}
-function ball(){if(S.balls>=78||S.wkts>=10){S.comm='Innings khatam: PBKS '+S.runs+'-'+S.wkts;render();return}
-let pool=S.approach=='SLOG'?[0,1,2,4,6,6,'W']:S.approach=='DEFEND'?[0,0,1,1,1,2,4]:[0,1,1,2,4,4,6,'W'];
-let r=pool[Math.floor(Math.random()*pool.length)];S.balls++;
-let name=S.strike==1?'L. dhillxn':'Love Dhillon';
-if(r=='W'){S.wkts++;S.comm='WICKET! '+name+' out. Starc ne liya.';S.win=Math.max(5,S.win-7)}
-else{S.runs+=r;if(S.strike==1)S.bat1+=r;else S.bat2+=r;S.comm=r==0?'Dot ball from M. Starc.':r==4?name+' ka FOUR!':r==6?name+' ka SIX!':name+' ne '+r+' run liya.';
-S.win=Math.min(95,Math.max(5,S.win+(r>=4?4:r==0?-1:1)));if(r%2==1)S.strike=S.strike==1?2:1}
-if(S.balls%6==0)S.strike=S.strike==1?2:1;render()}
-render();
-</script></body></html>
+function disc(x,y,n,color){ctx.fillStyle="rgba(0,0,0,.45)";ctx.beginPath();ctx.ellipse(x,y+14,14,4,0,0,7);ctx.fill();
+ ctx.fillStyle=color;ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,16,0,7);ctx.fill();ctx.stroke();
+ ctx.fillStyle="#fff";ctx.font="bold 13px Arial";ctx.textAlign="center";ctx.fillText(n,x,y+5);}
+function update(){const inn=S.inn-1,names=battingNames();
+ $("batTeam").textContent=S.inn==1?"PBKS":"DC";
+ $("score").textContent=S.scores[inn]+"-"+S.wkts[inn];
+ $("ovTxt").textContent="("+Math.floor(S.balls[inn]/6)+"."+S.balls[inn]%6+" Ov)"+(S.inn==2?" Target "+S.target:"");
+ $("ov2").textContent=Math.floor(S.balls[inn]/6)+"."+S.balls[inn]%6+"/"+OVERS;
+ const rr=S.balls[inn]?(S.scores[inn]/(S.balls[inn]/6)).toFixed(2):"0.00";
+ $("rr").textContent=rr;$("crr").textContent=rr;
+ $("bat1").textContent=names[S.striker]+" *";$("bat2").textContent=names[S.non];
+ $("bat1s").innerHTML=batStats[S.striker].r+' <span class="muted">('+batStats[S.striker].b+')</span>';
+ $("bat2s").innerHTML=batStats[S.non].r+' <span class="muted">('+batStats[S.non].b+')</span>';
+ $("bowler").textContent=bowlingNames()[S.bowlerIdx];
+ $("bowlFig").textContent=S.bowlerWkts+"-"+S.bowlerRuns+" ("+Math.floor(S.bowlerOvers/6)+"."+S.bowlerOvers%6+")";
+ $("thisOver").innerHTML=S.overBalls.map(x=>`<div class="b ${x==4?'four':x==6?'six':x=='W'?'w':''}">${x}</div>`).join("");
+ let win=47;
+ if(S.inn==1)win=Math.max(5,Math.min(95,47+(S.scores[0]-S.balls[0]*1.35)*.7-S.wkts[0]*4));
+ else{const need=S.target-S.scores[1],left=OVERS*6-S.balls[1];
+  let chase=left?Math.max(2,Math.min(98,50+(left*1.35-need)*1.2+(10-S.wkts[1])*2)):(need<=0?0:100);
+  win=100-chase;}
+ $("winBar").style.width=win+"%";$("winL").textContent=Math.round(win)+"%";$("winR").textContent=Math.round(100-win)+"%";
+ $("card").innerHTML="<table><tr><th>Batter</th><th>R</th><th>B</th></tr>"+
+  names.map((n,i)=>batStats[i].b||batStats[i].out?`<tr><td>${n}${batStats[i].out?' ❌':''}</td><td>${batStats[i].r}</td><td>${batStats[i].b}</td></tr>`:"").join("")+"</table>";}
+function outcome(){let atk=strategy=="attack"?1:strategy=="safe"?-1:0;
+ if(S.inn==2)atk=-atk;
+ let r=Math.random()*100+atk*4;
+ if(r<7+atk*3)return"W";if(r<37)return 0;if(r<67)return 1;if(r<77)return 2;
+ if(r<79)return 3;if(r<92+atk*3)return 4;return 6;}
+function shotFor(res){const dirs=[[60,90],[354,90],[38,215],[376,215],[80,352],[334,352],[207,28]];
+ if(res==6||res==4)return dirs[Math.floor(Math.random()*dirs.length)];
+ if(res=="W")return[207,318];if(res==0)return[238,322];
+ return[120+Math.random()*170,110+Math.random()*130];}
+function nextBall(){if(busy)return;busy=true;
+ const res=outcome(),shot=shotFor(res);let start=null,shown=false;
+ const dur=2100/speed;
+ function frame(ts){if(!start)start=ts;const t=(ts-start)/1000*speed;
+  draw(t,res,shot);
+  if(t>1.08&&!shown&&(res==4||res==6||res=="W")){shown=true;
+   const b=$("banner");b.textContent=res=="W"?"WICKET!":res==4?"FOUR!":"SIX! 🔥";
+   b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");}
+  if(ts-start<dur)requestAnimationFrame(frame);
+  else{apply(res);draw(0,null,null);busy=false;}}
+ requestAnimationFrame(frame);}
+function apply(res){const inn=S.inn-1,names=battingNames(),bat=names[S.striker];
+ S.balls[inn]++;S.bowlerOvers++;batStats[S.striker].b++;S.overBalls.push(res);
+ const lines={0:"Dot ball! Pressure badh raha hai.",1:"Ek run, strike rotate hui.",2:"Gap me khela, 2 run mil gaye!",3:"Teen run! Kya running hai!",4:"FOUR! Boundary ke paar, crowd pagal! 🔥",6:"SIX! Stadium ke bahar! 🚀",W:"WICKET! Batsman pavilion wapas! 😱"};
+ $("comm").textContent=bowlingNames()[S.bowlerIdx]+" to "+bat+", "+lines[res];
+ if(res=="W"){batStats[S.striker].out=true;S.wkts[inn]++;S.bowlerWkts++;
+  if(S.wkts[inn]<10&&S.next<11)S.striker=S.next++;}
+ else{S.scores[inn]+=res;S.bowlerRuns+=res;batStats[S.striker].r+=res;
+  if(res%2)[S.striker,S.non]=[S.non,S.striker];}
+ if(S.balls[inn]%6==0){[S.striker,S.non]=[S.non,S.striker];S.overBalls=[];
+  S.bowlerIdx=S.bowlerIdx==8?10:8;S.bowlerOvers=0;S.bowlerRuns=0;S.bowlerWkts=0;
+  $("comm").textContent="Over khatm! Score "+S.scores[inn]+"-"+S.wkts[inn]+". Naya bowler: "+bowlingNames()[S.bowlerIdx];}
+ update();checkEnd();}
+function checkEnd(){const inn=S.inn-1;
+ if(S.inn==2&&S.scores[1]>=S.target)return finish();
+ if(!(S.wkts[inn]>=10||S.balls[inn]>=OVERS*6))return;
+ if(S.inn==1){S.target=S.scores[0]+1;S.inn=2;S.striker=0;S.non=1;S.next=2;S.overBalls=[];
+  batStats=DC.map(()=>({r:0,b:0,out:false}));S.bowlerIdx=10;S.bowlerOvers=0;S.bowlerRuns=0;S.bowlerWkts=0;
+  alert("Innings khatm!\nPBKS: "+S.scores[0]+"-"+S.wkts[0]+"\nDC ko chahiye "+S.target+" run ("+OVERS+" over)");
+  $("comm").textContent="DC chase shuru! Target "+S.target+" run.";update();draw(0,null,null);}
+ else finish();}
+function finish(){auto=false;clearInterval(autoTimer);$("autoSw").classList.remove("on");$("autoTxt").textContent="OFF";
+ let msg;
+ if(S.scores[1]>=S.target)msg="DC jeet gayi "+(10-S.wkts[1])+" wicket se! 😔";
+ else if(S.scores[0]>S.scores[1])msg="🎉 PBKS JEET GAYI "+(S.scores[0]-S.scores[1])+" run se!";
+ else msg="🤝 Match TIE ho gaya!";
+ try{const hist=JSON.parse(localStorage.getItem("ck_history")||"[]");
+ hist.unshift(msg+" ("+S.scores[0]+"-"+S.wkts[0]+" vs "+S.scores[1]+"-"+S.wkts[1]+")");
+ localStorage.setItem("ck_history",JSON.stringif
